@@ -9,8 +9,13 @@ export interface SavedCity {
   timeZone: string
 }
 
+export type Theme = 'system' | 'light' | 'dark'
+
+export const THEMES: readonly Theme[] = ['system', 'light', 'dark']
+
 export interface Settings {
   hour12: boolean
+  theme: Theme
 }
 
 const CITIES_KEY = 'timezone-app.cities'
@@ -60,7 +65,11 @@ export function saveCities(cities: SavedCity[]): void {
 export function loadSettings(): Settings {
   const systemHour12 =
     new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12 ?? true
-  return { hour12: systemHour12, ...read<Partial<Settings>>(SETTINGS_KEY, {}) }
+  const saved = read<Partial<Settings>>(SETTINGS_KEY, {})
+  return {
+    hour12: typeof saved.hour12 === 'boolean' ? saved.hour12 : systemHour12,
+    theme: THEMES.includes(saved.theme as Theme) ? (saved.theme as Theme) : 'system'
+  }
 }
 
 export function saveSettings(settings: Settings): void {

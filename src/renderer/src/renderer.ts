@@ -1,9 +1,17 @@
 import { h } from './dom'
 import { state } from './state'
+import { applyTheme, createThemeSwitcher } from './theme'
 import { createConverterView } from './views/converter'
 import { createHomeView, type View } from './views/home'
 
 type Tab = 'home' | 'converter'
+
+// Apply the saved theme as soon as the script runs, before the UI is built.
+let appliedTheme = state.theme
+applyTheme(appliedTheme)
+state.subscribe(() => {
+  if (state.theme !== appliedTheme) applyTheme((appliedTheme = state.theme))
+})
 
 function init(): void {
   const root = document.getElementById('app')
@@ -40,7 +48,7 @@ function init(): void {
     { class: 'top-bar' },
     h('div', { class: 'brand' }, 'Timezones'),
     h('div', { class: 'tabs', role: 'tablist' }, tabButtons.home, tabButtons.converter),
-    formatToggle
+    h('div', { class: 'top-bar-actions' }, formatToggle, createThemeSwitcher())
   )
 
   const content = h('div', { class: 'content' })

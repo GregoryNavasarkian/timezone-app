@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, nativeTheme } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
@@ -43,6 +43,13 @@ app.whenReady().then(() => {
   // F12 toggles DevTools in development; reload shortcuts are disabled in production.
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
+  })
+
+  // The renderer's theme choice also drives native UI (title bar, pickers, scrollbars).
+  ipcMain.on('theme:set', (_, theme: unknown) => {
+    if (theme === 'system' || theme === 'light' || theme === 'dark') {
+      nativeTheme.themeSource = theme
+    }
   })
 
   createWindow()

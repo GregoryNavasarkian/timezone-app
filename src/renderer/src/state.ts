@@ -1,6 +1,13 @@
 /** App state with change notifications, persisted through storage.ts. */
 import type { CityResult } from './cities'
-import { loadCities, loadSettings, saveCities, saveSettings, type SavedCity } from './storage'
+import {
+  loadCities,
+  loadSettings,
+  saveCities,
+  saveSettings,
+  type SavedCity,
+  type Theme
+} from './storage'
 
 type Listener = () => void
 
@@ -19,6 +26,10 @@ export const state = {
 
   get hour12(): boolean {
     return settings.hour12
+  },
+
+  get theme(): Theme {
+    return settings.theme
   },
 
   /** Adds a city. Returns false if it is already in the list. */
@@ -47,6 +58,12 @@ export const state = {
 
   setHour12(hour12: boolean): void {
     settings = { ...settings, hour12 }
+    saveSettings(settings)
+    emit()
+  },
+
+  setTheme(theme: Theme): void {
+    settings = { ...settings, theme }
     saveSettings(settings)
     emit()
   },
