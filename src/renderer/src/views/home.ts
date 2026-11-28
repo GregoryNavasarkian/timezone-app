@@ -40,8 +40,8 @@ export function createHomeView(): View {
     h('div', { class: 'eyebrow' }, 'Your local time'),
     clockTime,
     clockDate,
-    gmtLine,
-    zoneLine
+    zoneLine,
+    gmtLine
   )
 
   // --- Add city search ---

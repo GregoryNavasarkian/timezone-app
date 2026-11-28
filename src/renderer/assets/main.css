@@ -309,31 +309,37 @@ select {
 
 .gmt-line {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
 }
 
 .gmt-label {
-  padding: 1px 8px;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
   border-radius: 6px;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 12px;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.04em;
 }
 
 .gmt-time {
   font-size: 20px;
   font-weight: 600;
+  line-height: 1;
 }
 
 .gmt-date {
   color: var(--text-muted);
+  line-height: 1;
 }
 
 .zone-line {
