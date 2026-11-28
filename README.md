@@ -1,4 +1,6 @@
-# Timezone App
+<img src="resources/icon.png" alt="Timezones icon" width="128" height="128" />
+
+# Timezones
 
 A desktop world clock and time-zone converter built with Electron, Vite and
 TypeScript. Add the cities you care about, see their local time at a glance, and
@@ -67,6 +69,7 @@ DevTools.
 | `npm run typecheck`   | Typecheck the main, preload and renderer code   |
 | `npm run lint`        | Lint with ESLint                                |
 | `npm run format`      | Format with Prettier                            |
+| `npm run icons`       | Regenerate app icons from `build/icon.svg`      |
 | `npm run build:win`   | Package a Windows installer (NSIS) to `dist/`   |
 | `npm run build:mac`   | Package a macOS app (DMG) to `dist/`            |
 | `npm run build:linux` | Package Linux builds (AppImage, deb) to `dist/` |

@@ -9,10 +9,12 @@ function createWindow(): void {
     height: 720,
     minWidth: 420,
     minHeight: 480,
-    title: 'Timezone App',
+    title: 'Timezones',
     show: false,
     autoHideMenuBar: true,
-    ...(process.platform === 'linux' ? { icon } : {}),
+    // macOS takes the icon from the app bundle; elsewhere set it on the window so it
+    // also shows in the title bar and taskbar during development.
+    ...(process.platform !== 'darwin' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false

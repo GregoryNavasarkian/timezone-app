@@ -1,10 +1,11 @@
 appId: com.gregorynavasarkian.timezoneapp
-productName: Timezone App
+productName: Timezones
 directories:
   buildResources: build
 files:
   - '!**/.vscode/*'
   - '!src/*'
+  - '!scripts/*'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
@@ -12,7 +13,7 @@ files:
 asarUnpack:
   - resources/**
 win:
-  executableName: timezone-app
+  executableName: Timezones
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
