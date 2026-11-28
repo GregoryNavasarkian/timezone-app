@@ -1,34 +1,28 @@
-# timezone-app
+# Timezone App
 
-A minimal Electron application with TypeScript
+A desktop timezone app built with Electron, Vite and TypeScript.
 
-## Recommended IDE Setup
+## Project structure
 
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+- `src/main` – Electron main process
+- `src/preload` – preload script exposing APIs to the renderer
+- `src/renderer` – UI (HTML, CSS, TypeScript)
 
-## Project Setup
-
-### Install
-
-```bash
-$ npm install
-```
-
-### Development
+## Development
 
 ```bash
-$ npm run dev
+npm install
+npm run dev
 ```
 
-### Build
+## Scripts
 
-```bash
-# For windows
-$ npm run build:win
-
-# For macOS
-$ npm run build:mac
-
-# For Linux
-$ npm run build:linux
-```
+| Command               | Description                   |
+| --------------------- | ----------------------------- |
+| `npm run dev`         | Start the app with hot reload |
+| `npm run build`       | Typecheck and build to `out/` |
+| `npm run lint`        | Lint with ESLint              |
+| `npm run format`      | Format with Prettier          |
+| `npm run build:win`   | Package a Windows installer   |
+| `npm run build:mac`   | Package a macOS app           |
+| `npm run build:linux` | Package Linux builds          |
