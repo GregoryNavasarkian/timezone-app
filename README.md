@@ -1,49 +1,125 @@
 # Timezone App
 
-A desktop timezone app built with Electron, Vite and TypeScript.
+A desktop world clock and time-zone converter built with Electron, Vite and
+TypeScript. Add the cities you care about, see their local time at a glance, and
+work out what time it will be there for any time on your clock.
+
+Everything runs offline: times come from your system clock and the built-in
+`Intl` API, and city data is bundled with the app. No accounts, API keys or
+network calls.
 
 ## Features
 
-- **World clock** – your local time, date and time zone (IANA name, zone name,
-  abbreviation, UTC offset) at the top, with a list of saved cities below showing
-  each city's live local time, day and difference from you.
-- **Add cities** – search ~7,000 cities offline (e.g. `London`, `Paris France`,
-  `sao paulo`); use arrow keys and Enter to pick one. Cities are saved between runs.
-- **Converter** – pick a local date and time on the left and a saved city on the
-  right to see what time it will be there. The local side follows the clock
-  ("Live") until you edit it; **Now** resets it.
-- **12h / 24h** toggle in the top bar.
+### World clock
 
-Times come from the system clock and the built-in `Intl` API, so there are no
-network calls or API keys, and daylight-saving rules are handled per date. City data
-comes from [`city-timezones`](https://www.npmjs.com/package/city-timezones).
+- **Your local time** at the top: live clock with seconds, full date, and your
+  time zone shown four ways (IANA name, long name, abbreviation, UTC offset).
+- **GMT time** directly under it, so you always have a reference point.
+- **Saved cities** list showing each city's current time, day (Today / Tomorrow /
+  Yesterday), zone abbreviation and how far ahead or behind you it is.
 
-## Project structure
+### Add cities
 
-- `src/main` – Electron main process
-- `src/preload` – preload script exposing APIs to the renderer
-- `src/renderer` – UI
-  - `src/time.ts` – time-zone math and formatting (Intl based)
-  - `src/cities.ts` – offline city search
-  - `src/storage.ts`, `src/state.ts` – saved cities and settings
-  - `src/views/home.ts` – world clock screen
-  - `src/views/converter.ts` – time converter screen
+- Search about 7,000 cities offline. Larger cities rank first, so `london` puts
+  London, UK above London, Ontario.
+- Type a city with its region or country to narrow it down (`paris france`,
+  `springfield illinois`). Accents are optional (`sao paulo` finds São Paulo).
+- Use the arrow keys and Enter to pick a result; Escape clears the search.
+- Saved cities are kept between launches.
 
-## Development
+### Converter
+
+- Pick a **local date and time** on the left and a **saved city** on the right to
+  see the time there, with the date and Today / Tomorrow / Yesterday.
+- The local side starts at the current time and follows the clock (**Live**)
+  until you edit it; **Now** puts it back on the current time.
+- Daylight saving is calculated for the date you pick. For example, 9:00 AM
+  Pacific on March 15, 2027 is 4:00 PM in London (7 hours ahead), because the US
+  changes its clocks two weeks before the UK.
+
+### Settings
+
+- **12h / 24h** time format toggle.
+- **System / Light / Dark** theme. In the desktop app this also switches the
+  title bar, scrollbars and native date/time pickers.
+
+## Getting started
+
+Requires [Node.js](https://nodejs.org/) 20.19+ or 22.12+.
 
 ```bash
+git clone https://github.com/GregoryNavasarkian/timezone-app.git
+cd timezone-app
 npm install
 npm run dev
 ```
 
+`npm run dev` opens the app with hot reload. Press `F12` in the app window to open
+DevTools.
+
 ## Scripts
 
-| Command               | Description                   |
-| --------------------- | ----------------------------- |
-| `npm run dev`         | Start the app with hot reload |
-| `npm run build`       | Typecheck and build to `out/` |
-| `npm run lint`        | Lint with ESLint              |
-| `npm run format`      | Format with Prettier          |
-| `npm run build:win`   | Package a Windows installer   |
-| `npm run build:mac`   | Package a macOS app           |
-| `npm run build:linux` | Package Linux builds          |
+| Command               | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| `npm run dev`         | Start the app in development with hot reload    |
+| `npm start`           | Preview the production build                    |
+| `npm run build`       | Typecheck and build to `out/`                   |
+| `npm run typecheck`   | Typecheck the main, preload and renderer code   |
+| `npm run lint`        | Lint with ESLint                                |
+| `npm run format`      | Format with Prettier                            |
+| `npm run build:win`   | Package a Windows installer (NSIS) to `dist/`   |
+| `npm run build:mac`   | Package a macOS app (DMG) to `dist/`            |
+| `npm run build:linux` | Package Linux builds (AppImage, deb) to `dist/` |
+
+Packaging uses [electron-builder](https://www.electron.build/); see
+`electron-builder.yml` for the configuration. Builds are not code-signed.
+
+## How it works
+
+- **Time math** uses `Intl.DateTimeFormat` with IANA time-zone names (for
+  example `Europe/London`). UTC offsets and daylight saving are worked out for the
+  exact moment being shown, so converted times are correct across DST changes.
+- **City search** runs over the
+  [`city-timezones`](https://www.npmjs.com/package/city-timezones) dataset, which
+  maps cities to their IANA time zone. Results are ranked by match quality, then
+  population.
+- **Storage**: saved cities and settings are kept in the renderer's
+  `localStorage`, which Electron stores in the app's user data folder.
+- **Theme**: the renderer sets a `data-theme` attribute for its own styles and
+  tells the main process (over IPC) to set `nativeTheme.themeSource` for native UI.
+
+## Project structure
+
+```
+src/
+├── main/index.ts            Electron main process: window, theme IPC
+├── preload/                 Exposes a small, typed API to the renderer
+└── renderer/
+    ├── index.html
+    ├── assets/main.css      Styles and light/dark theme tokens
+    └── src/
+        ├── renderer.ts      App shell: top bar, tabs, clock tick
+        ├── time.ts          Time-zone math and formatting (Intl)
+        ├── cities.ts        Offline city search
+        ├── storage.ts       localStorage persistence
+        ├── state.ts         App state and change notifications
+        ├── theme.ts         Theme switcher
+        ├── dom.ts           Tiny DOM helper
+        └── views/
+            ├── home.ts      World clock screen
+            └── converter.ts Converter screen
+```
+
+The renderer is plain TypeScript with no UI framework.
+
+## Tech stack
+
+- [Electron](https://www.electronjs.org/)
+- [electron-vite](https://electron-vite.org/) and [Vite](https://vite.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [city-timezones](https://www.npmjs.com/package/city-timezones) for city data
+- ESLint and Prettier
+
+## License
+
+[MIT](LICENSE) © 2026 Gregory Navasarkian

@@ -1,9 +1,10 @@
 {
   "name": "timezone-app",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "A desktop timezone app built with Electron, Vite and TypeScript",
   "main": "./out/main/index.js",
-  "author": "GregoryNavasarkian",
+  "author": "Gregory Navasarkian",
   "homepage": "https://github.com/GregoryNavasarkian/timezone-app",
   "scripts": {
     "format": "prettier --write .",
