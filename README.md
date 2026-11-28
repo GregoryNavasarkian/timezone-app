@@ -1,4 +1,4 @@
-<img src="resources/icon.png" alt="Timezones icon" width="128" height="128" />
+<img src="resources/icon.png" alt="Timezones icon" width="96" height="96" />
 
 # Timezones
 
@@ -11,6 +11,8 @@ Everything runs offline: times come from your system clock and the built-in
 network calls.
 
 ## Features
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/060ac73f-4441-4d76-9e25-10933fc88c6b" />
 
 ### World clock
 
@@ -28,6 +30,8 @@ network calls.
   `springfield illinois`). Accents are optional (`sao paulo` finds São Paulo).
 - Use the arrow keys and Enter to pick a result; Escape clears the search.
 - Saved cities are kept between launches.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/1514cfd8-3ec0-4173-8638-3de2d90f0e5e" />
 
 ### Converter
 
