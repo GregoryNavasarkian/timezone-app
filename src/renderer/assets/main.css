@@ -243,6 +243,35 @@ select {
   margin-top: 4px;
 }
 
+.gmt-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.gmt-label {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.gmt-time {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.gmt-date {
+  color: var(--text-muted);
+}
+
 .zone-line {
   display: flex;
   flex-wrap: wrap;

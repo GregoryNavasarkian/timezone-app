@@ -24,6 +24,15 @@ export function createHomeView(): View {
   const clockTime = h('div', { class: 'clock-time' })
   const clockDate = h('div', { class: 'clock-date' })
   const zoneLine = h('div', { class: 'zone-line' })
+  const gmtTime = h('span', { class: 'gmt-time' })
+  const gmtDate = h('span', { class: 'gmt-date' })
+  const gmtLine = h(
+    'div',
+    { class: 'gmt-line' },
+    h('span', { class: 'gmt-label' }, 'GMT'),
+    gmtTime,
+    gmtDate
+  )
 
   const header = h(
     'header',
@@ -31,6 +40,7 @@ export function createHomeView(): View {
     h('div', { class: 'eyebrow' }, 'Your local time'),
     clockTime,
     clockDate,
+    gmtLine,
     zoneLine
   )
 
@@ -170,6 +180,8 @@ export function createHomeView(): View {
   function tick(now: Date): void {
     clockTime.textContent = formatTime(now, localTimeZone, state.hour12, true)
     clockDate.textContent = formatDate(now, localTimeZone, true)
+    gmtTime.textContent = formatTime(now, 'UTC', state.hour12, true)
+    gmtDate.textContent = formatDate(now, 'UTC')
     zoneLine.replaceChildren(
       ...[
         localTimeZone,
