@@ -1,9 +1,11 @@
 appId: com.gregorynavasarkian.timezoneapp
 productName: Timezones
+copyright: Copyright © 2026 Gregory Navasarkian
 directories:
   buildResources: build
 files:
   - '!**/.vscode/*'
+  - '!.github/*'
   - '!src/*'
   - '!scripts/*'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
@@ -12,24 +14,42 @@ files:
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
 asarUnpack:
   - resources/**
+# No auto-updater: don't generate update metadata (latest.yml, blockmaps).
+publish: null
+
 win:
   executableName: Timezones
+  target:
+    - target: nsis
+      arch: [x64]
 nsis:
-  artifactName: ${name}-${version}-setup.${ext}
+  artifactName: ${productName}-${version}-windows-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
+
 mac:
+  category: public.app-category.productivity
   entitlementsInherit: build/entitlements.mac.plist
   notarize: false
+  target:
+    - target: dmg
+      arch: [arm64, x64]
 dmg:
-  artifactName: ${name}-${version}.${ext}
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+
 linux:
   target:
-    - AppImage
-    - deb
-  maintainer: GregoryNavasarkian
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  maintainer: Gregory Navasarkian
   category: Utility
+  synopsis: World clock and time-zone converter
 appImage:
-  artifactName: ${name}-${version}.${ext}
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+deb:
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+
 npmRebuild: false

@@ -45,6 +45,28 @@ network calls.
 - **System / Light / Dark** theme. In the desktop app this also switches the
   title bar, scrollbars and native date/time pickers.
 
+## Download
+
+Get the latest version from the
+[Releases page](https://github.com/GregoryNavasarkian/timezone-app/releases/latest):
+
+| Platform              | File                                    |
+| --------------------- | --------------------------------------- |
+| Windows               | `Timezones-<version>-windows-setup.exe` |
+| macOS (Apple Silicon) | `Timezones-<version>-mac-arm64.dmg`     |
+| macOS (Intel)         | `Timezones-<version>-mac-x64.dmg`       |
+| Linux                 | `.AppImage` or `.deb` (x64)             |
+
+The builds are not code-signed, so your system will warn you the first time:
+
+- **Windows**: if SmartScreen shows "Windows protected your PC", choose
+  **More info → Run anyway**.
+- **macOS**: open the app once with **right-click → Open**. If macOS says the app
+  is damaged, run `xattr -cr /Applications/Timezones.app` in Terminal, then open
+  it again.
+- **Linux (AppImage)**: make the file executable (`chmod +x Timezones-*.AppImage`)
+  and run it.
+
 ## Getting started
 
 Requires [Node.js](https://nodejs.org/) 20.19+ or 22.12+.
@@ -76,6 +98,19 @@ DevTools.
 
 Packaging uses [electron-builder](https://www.electron.build/); see
 `electron-builder.yml` for the configuration. Builds are not code-signed.
+
+## Releasing
+
+Pushing a version tag builds Windows, macOS and Linux packages on GitHub Actions
+and publishes them as a GitHub release (`.github/workflows/release.yml`):
+
+```bash
+npm version patch   # bumps package.json and creates a vX.Y.Z tag
+git push --follow-tags
+```
+
+macOS packages can only be built on macOS, so use the workflow rather than
+building every platform locally.
 
 ## How it works
 
