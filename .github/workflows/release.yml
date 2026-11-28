@@ -29,9 +29,9 @@ jobs:
             script: build:linux
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -41,10 +41,10 @@ jobs:
       - name: Build and package
         run: npm run ${{ matrix.script }} -- --publish never
         env:
-          # Builds are unsigned; don't look for signing certificates.
+          # No signing certificates (macOS is signed ad-hoc via electron-builder.yml).
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: packages-${{ matrix.os }}
           if-no-files-found: error
@@ -60,7 +60,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: packages
           merge-multiple: true

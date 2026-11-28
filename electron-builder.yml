@@ -31,6 +31,11 @@ nsis:
 mac:
   category: public.app-category.productivity
   entitlementsInherit: build/entitlements.mac.plist
+  # No Apple Developer certificate: sign ad-hoc so the app runs on Apple Silicon
+  # (unsigned arm64 apps are blocked outright). Hardened runtime is only needed
+  # for notarization, which requires a real certificate.
+  identity: '-'
+  hardenedRuntime: false
   notarize: false
   target:
     - target: dmg
